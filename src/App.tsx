@@ -3,7 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+
+const getBrowserLanguage = (): Lang => {
+  if (typeof window === 'undefined' || !navigator) return 'en';
+  const userLang = navigator.language.toLowerCase();
+  if (userLang.startsWith('ru') || userLang.startsWith('be') || userLang.startsWith('uk')) return 'ru';
+  if (userLang.startsWith('pl')) return 'pl';
+  return 'en';
+};
 import { motion, AnimatePresence } from 'motion/react';
 import { content, type Lang } from './data';
 import { FinancialChart, DemographicChart } from './components/Charts';
@@ -50,7 +58,7 @@ const IconMap: Record<string, React.ElementType> = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('ru');
+  const [lang, setLang] = useState<Lang>(getBrowserLanguage);
   const d = content[lang];
 
   return (
@@ -76,6 +84,12 @@ export default function App() {
             className={`px-3 py-1.5 text-xs font-semibold rounded shadow-sm transition-all ${lang === 'en' ? 'bg-white text-[#2d2926]' : 'text-[#2d2926]/50 hover:text-[#2d2926] hover:bg-white/50'}`}
           >
             EN
+          </button>
+          <button 
+            onClick={() => setLang('pl')}
+            className={`px-3 py-1.5 text-xs font-semibold rounded shadow-sm transition-all ${lang === 'pl' ? 'bg-white text-[#2d2926]' : 'text-[#2d2926]/50 hover:text-[#2d2926] hover:bg-white/50'}`}
+          >
+            PL
           </button>
         </div>
       </nav>
@@ -210,7 +224,7 @@ export default function App() {
                 <div className="w-10 h-10 bg-white border border-white/80 shadow-sm rounded-xl flex items-center justify-center">
                   <Coffee className="w-5 h-5 text-[#4b3832]" />
                 </div>
-                {lang === 'ru' ? 'Меню Напитков' : 'Coffee Menu'}
+                {lang === 'ru' ? 'Меню Напитков' : lang === 'pl' ? 'Menu Napojów' : 'Coffee Menu'}
               </h3>
               <div className="grid grid-cols-2 gap-y-4 gap-x-4 text-sm text-[#2d2926] font-medium">
                 {d.menu.coffee.map((c, i) => <span key={i}>{c}</span>)}
@@ -221,7 +235,7 @@ export default function App() {
                 <div className="w-10 h-10 bg-white border border-white/80 shadow-sm rounded-xl flex items-center justify-center">
                   <Cake className="w-5 h-5 text-[#4b3832]" />
                 </div>
-                {lang === 'ru' ? 'Десерты' : 'Desserts'}
+                {lang === 'ru' ? 'Десерты' : lang === 'pl' ? 'Desery' : 'Desserts'}
               </h3>
               <div className="grid grid-cols-2 gap-y-4 gap-x-4 text-sm text-[#2d2926] font-medium">
                 {d.menu.desserts.map((c, i) => <span key={i}>{c}</span>)}
@@ -297,7 +311,7 @@ export default function App() {
             
             <div className="bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8 shadow-sm">
               <div className="text-xs font-bold tracking-widest text-[#4b3832]/60 mb-6 uppercase">
-                {lang === 'ru' ? 'Штат' : 'Staff'}
+                {lang === 'ru' ? 'Штат' : lang === 'pl' ? 'Personel' : 'Staff'}
               </div>
               <div className="space-y-4">
                 {d.progression.staff.map((s, i) => (
@@ -337,9 +351,9 @@ export default function App() {
             <table className="w-full text-left text-sm whitespace-nowrap lg:whitespace-normal">
               <thead>
                 <tr className="border-b-2 border-black/5">
-                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Игра (Референс)' : 'Game (Reference)'}</th>
-                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Что берём' : 'What We Take'}</th>
-                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Чем отличаемся' : 'How We Differ'}</th>
+                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Игра (Референс)' : lang === 'pl' ? 'Gra (Referencja)' : 'Game (Reference)'}</th>
+                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Что берём' : lang === 'pl' ? 'Co Czerpiemy' : 'What We Take'}</th>
+                  <th className="pb-4 font-bold text-[#4b3832]/60 tracking-wider uppercase">{lang === 'ru' ? 'Чем отличаемся' : lang === 'pl' ? 'Czym się różnimy' : 'How We Differ'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/5">
@@ -355,32 +369,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* PUBLISHER ASK */}
-        <section className="bg-[#4b3832] text-white rounded-[32px] p-10 md:p-16 relative overflow-hidden shadow-2xl">
+        {/* CONTACTS */}
+        <section className="bg-[#4b3832] text-white rounded-[32px] p-10 md:p-16 relative overflow-hidden shadow-2xl flex flex-col items-center text-center">
           {/* decorative overlay */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#d4a373] rounded-full blur-[100px] opacity-20 -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#d4a373] rounded-full blur-[100px] opacity-10 translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
           
-          <div className="relative z-10 max-w-2xl">
-            <h2 className="text-sm font-bold tracking-widest text-[#d4a373] mb-6 uppercase">
-              {d.ask.title}
+          <div className="relative z-10 max-w-2xl w-full">
+            <h2 className="text-sm font-bold tracking-widest text-[#d4a373] mb-8 uppercase">
+              {lang === 'ru' ? 'Контакты разработчиков' : lang === 'pl' ? 'Kontakty' : 'Developer Contacts'}
             </h2>
-            <p className="text-xl md:text-2xl leading-relaxed text-white font-medium mb-12">
-              {d.ask.text}
-            </p>
-            <div className="grid sm:grid-cols-2 gap-5">
-              {d.ask.uses.map((use, i) => (
-                <div key={i} className="flex items-center gap-4 text-sm font-medium text-white/90 bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                     <Star className="w-5 h-5 text-[#d4a373]" fill="currentColor" />
-                  </div>
-                  {use}
-                </div>
-              ))}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="mailto:niiitakirkizh@gmail.com" className="inline-flex items-center justify-center bg-white text-[#4b3832] px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 text-sm">
+                niiitakirkizh@gmail.com
+              </a>
+              <a href="mailto:alexsamus19@gmail.com" className="inline-flex items-center justify-center bg-white text-[#4b3832] px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 text-sm">
+                alexsamus19@gmail.com
+              </a>
             </div>
-            
-            <button className="mt-14 bg-white text-[#4b3832] px-8 py-4 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0">
-              {lang === 'ru' ? 'Связаться с разработчиками' : 'Contact Developers'}
-            </button>
           </div>
         </section>
 

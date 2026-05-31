@@ -1,4 +1,4 @@
-export type Lang = 'ru' | 'en';
+export type Lang = 'ru' | 'en' | 'pl';
 
 export const content = {
   ru: {
@@ -154,7 +154,7 @@ export const content = {
         { role: 'Бариста', desc: 'Готовит и обслуживает' },
         { role: 'Уборщик', desc: 'Поддерживает чистоту' },
         { role: 'Кладовщик', desc: 'Принимает поставки' },
-        { role: 'Маркетолог', desc: 'Растит репутацию' },
+        { role: 'Рекламщик', desc: 'Стоит и завлекает клиентов' },
       ],
     },
     market: {
@@ -356,7 +356,7 @@ export const content = {
         { role: 'Barista', desc: 'Brews & serves' },
         { role: 'Cleaner', desc: 'Maintains cleanliness' },
         { role: 'Stockkeeper', desc: 'Handles deliveries' },
-        { role: 'Marketer', desc: 'Grows reputation' },
+        { role: 'Promoter', desc: 'Stands and attracts customers' },
       ],
     },
     market: {
@@ -406,6 +406,208 @@ export const content = {
         'Localization',
         'QA & playtesting',
         'Marketing & Steam',
+      ],
+    },
+  },
+  pl: {
+    hero: {
+      title: 'COFFEE LEGACY',
+      subtitle: 'Tytuł roboczy',
+      logline:
+        'Symulator kawiarni z perspektywy pierwszej osoby, w którym odbudowujesz opuszczony spadek po babci — od zabitych deskami okien po prosperującą markę butikową.',
+      quote: '"Odziedziczyłeś klucz. Na całą resztę będziesz musiał zapracować."',
+    },
+    summary: {
+      title: 'PODSUMOWANIE PROJEKTU',
+      text: 'Coffee Legacy to klimatyczny symulator zarządzania kawiarnią, skupiający się na namacalności ręcznej pracy: ręcznie palisz ziarna, naprawiasz zepsuty ekspres do kawy, malujesz ściany i myjesz podłogi. Z czasem kawiarnia ewoluuje z opuszczonego lokalu w prestiżową markę z własnym personelem, tożsamością i stałymi bywalcami.',
+      table: [
+        { label: 'Gatunek', value: 'First-Person Sim / Management / Cozy' },
+        { label: 'Platformy', value: 'PC (Steam) → Konsole (TBD)' },
+        { label: 'Silnik', value: 'Unity' },
+        { label: 'Zespół', value: '2 programistów' },
+        { label: 'Tryb', value: 'Single-player' },
+        { label: 'Cel wydawniczy', value: 'Finansowanie rozwoju' },
+      ],
+    },
+    narrative: {
+      title: 'ZARYS FABULARNY',
+      text: [
+        'Dwadzieścia lat po śmierci babci, gracz dziedziczy jej dawną kawiarnię — a wraz z nią dwie dekady niezapłaconego czynszu i rachunków. Wierzyciele zabierają mu wszystko, co posiada. Zostaje mu tylko pęk starych kluczy.',
+        'Bohater przybywa do zabitego deskami budynku z zardzewiałą kłódką i wyblakłym szyldem. Otwiera drzwi — i wkracza do miejsca, które musi przywrócić do życia, filiżanka po filiżance.',
+      ],
+    },
+    features: {
+      title: 'KLUCZOWE CECHY',
+      items: [
+        {
+          id: 'ruins',
+          title: 'Od ruiny do własnej marki',
+          desc: 'Zaczynasz dosłownie od zera: malujesz ściany, odnawiasz meble i kupujesz pierwszą paczkę ziaren za ostatnie pieniądze.',
+        },
+        {
+          id: 'chain',
+          title: 'Pełen proces parzenia',
+          desc: '9-etapowy proces przygotowania kawy — od palenia surowych ziaren po serwowanie klientowi. Brak automatyzacji na starcie.',
+        },
+        {
+          id: 'equipment',
+          title: 'Sprzęt, który żyje',
+          desc: 'Każda maszyna może ulec awarii. Naprawiaj samodzielnie (długo, za darmo) lub wezwij fachowca (szybko, ale drogo).',
+        },
+        {
+          id: 'npc',
+          title: 'Klienci z charakterem',
+          desc: 'Każdy gość ma 3 cechy: zamożność, cierpliwość i cel wizyty. Twoja reputacja kształtuje profil klienteli.',
+        },
+        {
+          id: 'brand',
+          title: 'Personalizacja marki',
+          desc: 'Nazwa kawiarni, kolory szyldu, kubki, uniformy personelu — wszystko do pełnej modyfikacji.',
+        },
+        {
+          id: 'world',
+          title: 'Dynamiczny świat',
+          desc: 'Zmienna pogoda i cykl dnia/nocy bezpośrednio wpływają na ruch odwiedzających.',
+        },
+      ],
+    },
+    loop: {
+      title: 'GŁÓWNA PĘTLA ROZGRYWKI',
+      sections: [
+        {
+          time: 'RANO',
+          tasks: ['Zatowarowanie przez PC', 'Sprzątanie i przygotowanie'],
+        },
+        {
+          time: 'DZIEŃ',
+          tasks: ['Otwarcie kawiarni', 'Obsługa zamówień', 'Naprawa awarii'],
+        },
+        {
+          time: 'WIECZÓR',
+          tasks: ['Zamknięcie, liczenie kasy', 'Opłacenie czynszu i pensji'],
+        },
+        {
+          time: 'NOC',
+          tasks: ['Drzewko ulepszeń', 'Planowanie na kolejny dzień'],
+        },
+      ],
+    },
+    menu: {
+      title: 'MENU I RETAIL',
+      coffeeInfo: '12 rodzajów × 3 rozmiary = 36 SKU',
+      coffee: [
+        'Espresso',
+        'Americano',
+        'Cappuccino',
+        'Latte',
+        'Flat White',
+        'Raf',
+        'Macchiato',
+        'Mocha',
+        'Doppio',
+        'Glacé',
+        'Iced Latte',
+        'Kawa po turecku',
+      ],
+      desserts: [
+        'Tiramisu',
+        'Napoleonka',
+        'Miodownik',
+        'Sernik',
+        'Brownie',
+        'Makaroniki',
+        'Profiterole',
+        'Ekler',
+        'Cannoli',
+        'Croissant',
+        'Magdalenki',
+        'Strudel',
+      ],
+      retail:
+        'Ziarna kawy (różne odmiany), kawa rozpuszczalna, kapsułki, desery na wynos.',
+    },
+    economy: {
+      title: 'EKONOMIA',
+      expenses: {
+        title: 'Codzienne wydatki',
+        items: ['Czynsz', 'Rachunki (media)', 'Pensje pracowników'],
+      },
+      revenue: {
+        title: 'Źródła przychodów',
+        items: ['Kawa', 'Desery', 'Sprzedaż detaliczna'],
+      },
+      tension: {
+        title: 'Presja finansowa',
+        text: 'Każdego ranka nadchodzą rachunki. Pusta kasa = eksmisja. Ciągły wybór: inwestować w rozwój czy tworzyć rezerwę?',
+      },
+    },
+    progression: {
+      title: 'ROZWÓJ I PERSONEL',
+      branches: [
+        { icon: 'palette', name: 'Estetyka' },
+        { icon: 'star', name: 'Reputacja' },
+        { icon: 'plant', name: 'Jakość surowców' },
+        { icon: 'settings', name: 'Sprzęt' },
+        { icon: 'users', name: 'Personel' },
+        { icon: 'truck', name: 'Dostawy' },
+        { icon: 'cake', name: 'Desery' },
+        { icon: 'coffee', name: 'Przepisy' },
+        { icon: 'box', name: 'Magazyn' },
+      ],
+      staff: [
+        { role: 'Barista', desc: 'Parzy i obsługuje' },
+        { role: 'Sprzątacz', desc: 'Utrzymuje porządek' },
+        { role: 'Magazynier', desc: 'Obsługuje dostawy' },
+        { role: 'Promotor', desc: 'Stoi i przyciąga klientów' },
+      ],
+    },
+    market: {
+      title: 'ODBIORCY I RYNEK',
+      audience: [
+        { label: 'Wiek', value: '18–40, rdzenni 22–35' },
+        {
+          label: 'Psychografia',
+          value: 'Fani gier cozy i namacalności pracy',
+        },
+        { label: 'Platformy', value: 'PC Steam (główna)' },
+        {
+          label: 'Zachowanie',
+          value: 'Sesje 1–3 godz., idealne pod streamy',
+        },
+      ],
+      comparison: [
+        {
+          game: 'Coffee Talk',
+          take: 'Klimat i kultura',
+          diff: 'Praca fizyczna i pierwsza osoba',
+        },
+        {
+          game: 'Barista Simulator',
+          take: 'Fizyczne parzenie',
+          diff: 'Pełen cykl biznesowy i fabuła',
+        },
+        {
+          game: 'House Flipper',
+          take: 'Własny remont',
+          diff: 'Długofalowe zarządzanie',
+        },
+        {
+          game: 'TCG Shop / Supermarket',
+          take: 'Pętla ekonomii',
+          diff: 'Głęboka narracja i rzemiosło',
+        },
+      ],
+    },
+    ask: {
+      title: 'ZAPYTANIE DO WYDAWCY',
+      text: 'Poszukujemy dofinansowania, aby rozwinąć projekt. Nasz dwuosobowy zespół programistyczny pokrywa całość techniczną w Unity. Finansowanie pozwoli nam zatrudnić zespół od oprawy wizualnej, udźwiękowienia, oraz fabuły, dostarczając w pełni konkurencyjną pozycję na rynku first-person sim.',
+      uses: [
+        'Grafika i 3D',
+        'Dźwięk i muzyka',
+        'Narracja / Story',
+        'Lokalizacja',
+        'QA i playtesty',
+        'Marketing na Steam',
       ],
     },
   },

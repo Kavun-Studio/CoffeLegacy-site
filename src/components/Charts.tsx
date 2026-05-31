@@ -29,9 +29,9 @@ const demographicData = [
 ];
 const COLORS = ['#d4a373', '#4b3832', '#2d2926'];
 
-export function FinancialChart({ lang }: { lang: 'ru' | 'en' }) {
-  const revLabel = lang === 'ru' ? 'Доход' : 'Revenue';
-  const expLabel = lang === 'ru' ? 'Расходы' : 'Expenses';
+export function FinancialChart({ lang }: { lang: 'ru' | 'en' | 'pl' }) {
+  const revLabel = lang === 'ru' ? 'Доход' : lang === 'pl' ? 'Przychody' : 'Revenue';
+  const expLabel = lang === 'ru' ? 'Расходы' : lang === 'pl' ? 'Wydatki' : 'Expenses';
 
   return (
     <div className="h-64 w-full text-xs font-mono">
@@ -62,7 +62,7 @@ export function FinancialChart({ lang }: { lang: 'ru' | 'en' }) {
   );
 }
 
-export function DemographicChart({ lang }: { lang: 'ru' | 'en' }) {
+export function DemographicChart({ lang }: { lang: 'ru' | 'en' | 'pl' }) {
   return (
     <div className="h-48 w-full">
       <ResponsiveContainer width="100%" height="100%">
