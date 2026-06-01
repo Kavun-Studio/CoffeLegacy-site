@@ -394,7 +394,7 @@ export default function App() {
       
       {/* Footer */}
       <footer className="pt-8 pb-12 text-center text-xs font-bold tracking-widest uppercase text-[#4b3832]/40">
-        © 2026 Coffee Legacy Team. Pitch Deck.
+        © 2026 Kavun. Pitch Deck.
       </footer>
     </div>
   );
